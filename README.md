@@ -39,6 +39,22 @@ Not flagged, because they are not optional: the bar's Material workspace icons, 
 and drag-and-drop component editor; the dashboard's terminal, Wallhaven and weather tabs;
 dynamic wallpaper recolouring; and Bezel Mode.
 
+### Nexus Settings
+
+The Nexus settings app includes built-in management pages and navigation tools:
+
+-   **Settings Search**: Multi-word search in the navigation pane filtering across page labels,
+    descriptions, categories, and setting keywords.
+-   **Weather Location Picker**: Interactive Open-Meteo geocoding search in *Language & region*,
+    supporting manual `lat,lon` coordinates and quick reset to automatic IP-based detection.
+-   **System Updates**: Dedicated *Updates* page backed by the `SystemUpdates` service, querying
+    `checkupdates` (Arch repos), `paru -Qua` (AUR), and `flatpak remote-ls --updates` with
+    one-click terminal upgrade launch.
+-   **Hyprland User Config**: Inline editor on `UserConfigPage` for `~/.config/caelestia/hypr-user.conf`
+    with direct save and reload controls.
+-   **Plugin Manager**: *Plugins* overview and detail pages for managing shell plugins, with
+    built-in module detection that highlights equivalents already provided natively.
+
 Still to come (Phase 5), each behind a flag of its own when it lands: OP's standalone
 overview and dock windows, its hotspot, its theme manager and its Bluetooth agent.
 
