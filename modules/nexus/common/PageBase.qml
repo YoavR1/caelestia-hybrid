@@ -19,7 +19,9 @@ ColumnLayout {
     readonly property var targetConfig: GlobalConfig.forScreen(nState.targetScreen)
     property bool isSubPage
     property bool scrollable: true
-    readonly property int cappedWidth: Math.min(Tokens.sizes.nexus.maxContentWidth, width)
+    property int maxWidth: Tokens.sizes.nexus.maxContentWidth
+    property int horizontalPadding: 0
+    readonly property int cappedWidth: Math.min(maxWidth, width - horizontalPadding * 2)
     readonly property alias flickable: flickable
 
     default property Item contentChild
