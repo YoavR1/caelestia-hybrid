@@ -32,19 +32,26 @@ VerticalFadeFlickable {
             id: list
 
             model: {
+                const query = root.nState.searchText.trim().toLowerCase();
+                const words = query ? query.split(/\s+/) : [];
                 const arr = [];
                 for (let i = 0; i < PageRegistry.pages.length; i++) {
                     const page = PageRegistry.pages[i];
-                    if (!page.developerOnly || GlobalConfig.general.developerMode) {
-                        arr.push({
-                            originalIndex: i,
-                            label: page.label,
-                            icon: page.icon,
-                            description: page.description,
-                            category: page.category,
-                            noFill: page.noFill ?? false
-                        });
+                    if (page.developerOnly && !GlobalConfig.general.developerMode)
+                        continue;
+                    if (words.length > 0) {
+                        const haystack = `${page.label} ${page.description} ${page.category} ${page.keywords ?? ""}`.toLowerCase();
+                        if (!words.every(w => haystack.includes(w)))
+                            continue;
                     }
+                    arr.push({
+                        originalIndex: i,
+                        label: page.label,
+                        icon: page.icon,
+                        description: page.description,
+                        category: page.category,
+                        noFill: page.noFill ?? false
+                    });
                 }
                 return arr;
             }
@@ -57,9 +64,9 @@ VerticalFadeFlickable {
 
                 readonly property bool isCurrentPage: modelData.originalIndex === root.nState.currentPageIdx
 
-                readonly property bool isCategoryStart: index === 0 || list.model[index - 1].category !== modelData.category
+                readonly property bool isCategoryStart: index === 0 || list.model[index - 1]?.category !== modelData.category
 
-                readonly property bool isCategoryEnd: index === list.model.length - 1 || list.model[index + 1].category !== modelData.category
+                readonly property bool isCategoryEnd: index === list.model.length - 1 || list.model[index + 1]?.category !== modelData.category
 
                 property real animHeight: 1
 

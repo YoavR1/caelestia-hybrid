@@ -9,6 +9,7 @@ QtObject {
     property int currentPageIdx
     property list<int> subPageIdxStack
     property bool searchOpen
+    property string searchText: ""
     property bool justUnlockedDevMode: false
     property string targetScreen: ""
 
