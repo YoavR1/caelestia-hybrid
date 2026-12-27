@@ -154,6 +154,8 @@ qreal CUtils::clamp(qreal value, qreal min, qreal max) {
     return qBound(min, value, max);
 }
 
+void CUtils::dependency(const QVariant&) {}
+
 QString CUtils::enumToString(QObject* target, const QString& property, const QVariant& value) {
     if (!target) {
         qCWarning(lcCUtils) << "enumToString: a target is required";

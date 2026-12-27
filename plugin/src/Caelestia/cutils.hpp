@@ -34,6 +34,8 @@ public:
 
     Q_INVOKABLE static QString enumToString(QObject* target, const QString& property, const QVariant& value = {});
 
+    Q_INVOKABLE static void dependency(const QVariant&);
+
     Q_INVOKABLE static QQuickItem* findChild(QQuickItem* root, const QString& name);
     Q_INVOKABLE static QList<QQuickItem*> findChildren(QQuickItem* root, const QString& name);
     Q_INVOKABLE static QList<QQuickItem*> findChildrenMatching(QQuickItem* root, const QString& pattern);
