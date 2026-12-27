@@ -155,7 +155,7 @@ QtObject {
 
         // System
         Component {
-            PlaceholderComp {}
+            UpdatesPage {}
         },
         Component {
             PlaceholderComp {}
